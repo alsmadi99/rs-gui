@@ -1,11 +1,28 @@
 use eframe::{App, CreationContext, NativeOptions, egui::CentralPanel, run_native};
 
 #[derive(Default)]
-struct Headlines {}
+struct Headlines {
+    articles: Vec<NewsCardData>,
+}
+
+struct NewsCardData {
+    title: String,
+    desc: String,
+    url: String,
+}
 
 impl Headlines {
     fn new(_cc: &CreationContext<'_>) -> Self {
-        Self::default()
+        let iter = (0..20).map(|a| NewsCardData {
+            title: format!("title{}", a),
+            desc: format!("description"),
+            url: format!("google.com"),
+        });
+
+        Self {
+            articles: Vec::from_iter(iter),
+            ..Self::default()
+        }
     }
 }
 
